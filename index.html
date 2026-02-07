@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For Asma Samad ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ffd6e8, #fff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: #fff;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      width: 340px;
+      position: relative;
+      z-index: 5;
+    }
+
+    h1 {
+      color: #e75480;
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #666;
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+
+    .buttons {
+      position: relative;
+      height: 90px;
+    }
+
+    button {
+      padding: 12px 26px;
+      border-radius: 25px;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #yes {
+      background: #e75480;
+      color: white;
+    }
+
+    #no {
+      background: #ddd;
+      color: #333;
+      position: fixed;
+      transition: none;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .hearts {
+      font-size: 22px;
+      margin: 15px 0;
+    }
+
+    .signature {
+      margin-top: 25px;
+      font-style: italic;
+      color: #e75480;
+      font-size: 15px;
+    }
+
+    /* 🌸 Falling petals */
+    .petal {
+      position: absolute;
+      top: -20px;
+      font-size: 18px;
+      animation: fall linear infinite;
+      opacity: 0.8;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+      }
+    }
+
+    /* 🎉 Confetti */
+    .confetti {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      animation: confetti-fall 1.5s ease-out forwards;
+      z-index: 6;
+    }
+
+    @keyframes confetti-fall {
+      to {
+        transform: translateY(300px) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    /* 🎆 Fireworks */
+    .firework {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      animation: firework 1.2s ease-out forwards;
+      z-index: 7;
+    }
+
+    @keyframes firework {
+      to {
+        transform: translate(var(--x), var(--y)) scale(0);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 🎶 Background Music -->
+  <audio id="bgMusic" preload="auto">
+    <source src="./saiyaaraa.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- PAGE 1 -->
+  <div class="card" id="page1">
+    <p>I have something special to ask you…</p>
+    <h1>Asma Samad ❤️<br>Will you be my Valentine?</h1>
+
+    <div class="buttons">
+      <button id="yes">Yes 💖</button>
+      <button id="no">No</button>
+    </div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="card hidden" id="page2">
+    <h1>You made me the happiest 💕</h1>
+
+    <p>Thank you, Asma Samad ❤️</p>
+    <p>
+      From September 13, 2018,<br>
+      when our hearts chose each other,<br>
+      to over <strong>8 years</strong> of love,<br>
+      nearly <strong>90 months</strong>,<br>
+      more than <strong>380 weeks</strong>,<br>
+      thousands of days,<br>
+      and millions of moments…<br><br>
+
+      One beautiful year of marriage,<br>
+      and a lifetime still waiting to unfold.<br><br>
+
+      And I’d choose you again — every single time.
+    </p>
+
+    <div class="hearts">💖 💕 💘 💝 💞</div>
+
+    <div class="signature">
+      Forever yours,<br>
+      Jaffar ❤️
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const page1 = document.getElementById("page1");
+    const page2 = document.getElementById("page2");
+    const music = document.getElementById("bgMusic");
+
+    /* 😄 NO button escapes fast */
+    noBtn.addEventListener("mouseenter", () => {
+      const padding = 60;
+      noBtn.style.left = Math.random() * (window.innerWidth - padding) + "px";
+      noBtn.style.top = Math.random() * (window.innerHeight - padding) + "px";
+    });
+
+    /* 🌸 Falling petals */
+    function createPetal() {
+      const petal = document.createElement("div");
+      petal.className = "petal";
+      petal.innerHTML = "🌸";
+      petal.style.left = Math.random() * window.innerWidth + "px";
+      petal.style.animationDuration = (4 + Math.random() * 4) + "s";
+      document.body.appendChild(petal);
+      setTimeout(() => petal.remove(), 8000);
+    }
+    setInterval(createPetal, 500);
+
+    /* 🎉 Confetti */
+    function confettiBurst() {
+      for (let i = 0; i < 40; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = window.innerWidth / 2 + "px";
+        c.style.top = window.innerHeight / 2 + "px";
+        c.style.background =
+          ["#e75480", "#ffb6c1", "#ff69b4", "#ffd6e8"][Math.floor(Math.random() * 4)];
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 1500);
+      }
+    }
+
+    /* 🎆 Fireworks */
+    function fireworkBurst() {
+      for (let i = 0; i < 60; i++) {
+        const f = document.createElement("div");
+        f.className = "firework";
+        f.style.left = "50%";
+        f.style.top = "40%";
+        f.style.background =
+          ["#ff004f", "#ffd700", "#00e5ff", "#ffffff"][Math.floor(Math.random() * 4)];
+        f.style.setProperty("--x", (Math.random() * 400 - 200) + "px");
+        f.style.setProperty("--y", (Math.random() * 400 - 200) + "px");
+        document.body.appendChild(f);
+        setTimeout(() => f.remove(), 1200);
+      }
+    }
+
+    /* ✅ YES CLICK — SAME LOGIC AS TEST FILE */
+    yesBtn.addEventListener("click", () => {
+      music.currentTime = 0;
+      music.volume = 0.6;
+      music.play();           // 🔥 GUARANTEED on PC Chrome
+
+      page1.classList.add("hidden");
+      page2.classList.remove("hidden");
+
+      confettiBurst();
+      fireworkBurst();
+    });
+  </script>
+
+</body>
+</html>
